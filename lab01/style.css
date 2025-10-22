@@ -1,0 +1,77 @@
+html {
+  background-color: #ddbeaa;
+  height: 100vh;
+}
+
+body {
+  height: 100vh;
+  margin: 0;
+}
+
+.main-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+
+.main-article {
+  display: flex;
+  flex-direction: column;
+  width: 30rem;
+  margin-left: 10rem;
+}
+
+/* .author-container {
+  background-color: gray;
+  width: fit-content;
+  padding: 0.5rem;
+  border-radius: 0.25rem;
+} */
+
+.bold-text {
+  font-weight: bold;
+}
+
+.author-name {
+  color: darkorange;
+  text-shadow: 0.5px 0.5px 2px black;
+}
+
+.base-list {
+  list-style-type: none;
+  margin-left: 0;
+  padding-left: 0;
+}
+
+.article-image {
+  width: 30rem;
+}
+
+.pumpkin-table {
+  background-image: linear-gradient(to bottom right, darkorange 0%, black 100%);
+  background-origin: border-box;
+  border-spacing: 4px;
+  border: 2px solid transparent;
+}
+
+td,
+th {
+  background-color: #ddbeaa;
+  border: 2px solid transparent;
+  padding: 0.5rem;
+}
+
+.square-row {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.square {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+}
