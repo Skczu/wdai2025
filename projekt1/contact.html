@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact - Learn HTML, CSS & JS</title>
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="gutter"></div>
+
+    <div class="content">
+      <!-- nav -->
+      <div class="nav-wrapper">
+        <span class="tag">&lt;nav&gt;</span>
+        <nav>
+          <ul class="nav-items">
+            <li>
+              <a href="./index.html">Home</a>
+            </li>
+            <li>
+              <a href="./gallery.html">Gallery</a>
+            </li>
+            <li>
+              <a class="yellow-highlight" href="./contact.html">Contact</a>
+            </li>
+          </ul>
+        </nav>
+        <span class="tag">&lt;/nav&gt;</span>
+      </div>
+
+      <!-- main -->
+      <div class="tag-wrapper">
+        <span class="tag">&lt;main&gt;</span>
+
+        <main>
+          <div class="tag-wrapper">
+            <span class="tag">&lt;h1&gt;</span>
+
+            <h1>Contact <em class="highlight">us!</em></h1>
+
+            <span class="tag">&lt;/h1&gt;</span>
+          </div>
+
+          <!-- form -->
+          <div class="tag-wrapper">
+            <span class="tag">&lt;section&gt;</span>
+
+            <section>
+              <div class="tag-wrapper">
+                <span class="tag">&lt;h2&gt;</span>
+                <h2>
+                  Got any suggestions on how to make the site better? <br />
+                  Shoot us a message!
+                </h2>
+                <span class="tag">&lt;/h2&gt;</span>
+              </div>
+
+              <div class="tag-wrapper">
+                <span class="tag">&lt;form&gt;</span>
+
+                <form class="main-form" action="#">
+                  <label class="main-label">
+                    <span>Your email:</span>
+                    <div class="cursor-container">
+                      <input
+                        class="main-input"
+                        type="email"
+                        name="email"
+                        placeholder="jan.kowalski@gmail.com"
+                        required
+                      />
+                      <span class="cursor">_</span>
+                    </div>
+                  </label>
+
+                  <label>
+                    <span>Your favourite learning resource:</span>
+                    <select class="select-input" name="resource">
+                      <option value="mdn">MDN</option>
+                      <option value="freecodecamp">Freecodecamp</option>
+                      <option value="froggy">Froggy</option>
+                      <option value="khanacademy">Khan Academy</option>
+                      <option value="coursera">Coursera</option>
+                    </select>
+                  </label>
+
+                  <label class="main-label">
+                    <span>Your message:</span>
+                    <div class="cursor-container">
+                      <textarea
+                        class="main-input"
+                        name="content"
+                        placeholder="A cool suggestion!"
+                        required
+                      ></textarea>
+                      <span class="cursor">_</span>
+                    </div>
+                  </label>
+
+                  <div class="tag-wrapper">
+                    <span class="tag"
+                      >&lt;button <span class="blue-highlight">type</span>=<span
+                        class="highlight"
+                        >"submit"</span
+                      >&gt;</span
+                    >
+
+                    <button class="submit-button" type="submit">Send!</button>
+
+                    <span class="tag">&lt;/button&gt;</span>
+                  </div>
+                </form>
+
+                <span class="tag">&lt;/form&gt;</span>
+              </div>
+            </section>
+
+            <span class="tag">&lt;/section&gt;</span>
+          </div>
+        </main>
+
+        <span class="tag">&lt;/main&gt;</span>
+      </div>
+
+      <!-- foot -->
+      <div class="footer-wrapper">
+        <span class="tag">&lt;footer&gt;</span>
+
+        <footer>
+          Made with love by <em class="highlight">Michał Ołubiec</em>
+        </footer>
+
+        <span class="tag">&lt;/footer&gt;</span>
+      </div>
+
+      <span class="toast">Thank you!</span>
+    </div>
+
+    <script>
+      const height = document.body.scrollHeight / 30.25;
+
+      const code = document.querySelector('.content');
+      const gutter = document.querySelector('.gutter');
+
+      for (let i = 1; i <= height; i++) {
+        const div = document.createElement('span');
+        div.classList.add('gutter-number');
+        div.textContent = i;
+        gutter.appendChild(div);
+      }
+
+      const cursorContainers =
+        document.getElementsByClassName('cursor-container');
+
+      for (const container of cursorContainers) {
+        const cursor = container.querySelector('.cursor');
+        const input = container.querySelector('.main-input');
+
+        input.addEventListener('focus', (e) => {
+          cursor.classList.add('hidden');
+        });
+
+        input.addEventListener('blur', (e) => {
+          if (!input.value) cursor.classList.remove('hidden');
+        });
+      }
+
+      const form = document.querySelector('.main-form');
+      const formToast = document.querySelector('.toast');
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        const formData = new FormData(form);
+
+        formToast.textContent = `Thanks ${
+          formData.get('email') ?? ''
+        }! Your message has been sent.`;
+
+        form.reset();
+
+        formToast.classList.toggle('toast-shown');
+        setTimeout(() => {
+          formToast.classList.toggle('toast-shown');
+        }, 5000);
+      });
+    </script>
+  </body>
+</html>
