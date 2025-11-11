@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Learn HTML, CSS & JS</title>
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="gutter"></div>
+
+    <div class="content">
+      <!-- nav -->
+      <div class="nav-wrapper">
+        <span class="tag">&lt;nav&gt;</span>
+        <nav>
+          <ul class="nav-items">
+            <li>
+              <a class="yellow-highlight" href="./index.html">Home</a>
+            </li>
+            <li>
+              <a href="./gallery.html">Gallery</a>
+            </li>
+            <li>
+              <a href="./contact.html">Contact</a>
+            </li>
+          </ul>
+        </nav>
+        <span class="tag">&lt;/nav&gt;</span>
+      </div>
+
+      <!-- main -->
+      <div class="tag-wrapper">
+        <span class="tag">&lt;main&gt;</span>
+        <main>
+          <div class="tag-wrapper">
+            <span class="tag">&lt;h1&gt;</span>
+
+            <h1>
+              Learn HTML, CSS & JS the <em class="highlight">right</em> way
+            </h1>
+
+            <span class="tag">&lt;/h1&gt;</span>
+          </div>
+          <div class="tag-wrapper">
+            <span class="tag">&lt;p&gt;</span>
+
+            <p>
+              Have you ever wanted to learn web development for yourself? You
+              have come to the right place! Here is a list of fantastic
+              resources that you can use in your free time to make the website
+              of your dreams.
+            </p>
+
+            <span class="tag">&lt;/p&gt;</span>
+          </div>
+        </main>
+
+        <div class="tag-wrapper">
+          <span class="tag">&lt;section&gt;</span>
+
+          <section>
+            <div class="tag-wrapper">
+              <span class="tag">&lt;h2&gt</span>
+
+              <h2>List of resources</h2>
+
+              <span class="tag">&lt;/h2&gt;</span>
+            </div>
+            <div class="tag-wrapper">
+              <span class="tag">&lt;ul&gt;</span>
+
+              <ul class="resource-images">
+                <li class="image-container">
+                  <a href="https://developer.mozilla.org" target="_blank">
+                    <img
+                      class="resource-image"
+                      alt="MDN Web Docs logo, source: https://commons.wikimedia.org/wiki/File:MDN_Web_Docs_logo.svg"
+                      src="./assets/mdn.svg"
+                    />
+                  </a>
+                  <span class="tag-sub">&lt;a&gt;&lt;/img&gt;&lt;/a&gt;</span>
+                </li>
+                <li class="image-container">
+                  <a href="https://www.freecodecamp.org/" target="_blank">
+                    <img
+                      class="resource-image"
+                      alt="freecodecamp.org logo, source: https://design-style-guide.freecodecamp.org"
+                      src="./assets/fcc.png"
+                    />
+                  </a>
+                  <span class="tag-sub">&lt;a&gt;&lt;/img&gt;&lt;/a&gt;</span>
+                </li>
+                <li class="image-container">
+                  <a href="https://flexboxfroggy.com/" target="_blank">
+                    <img
+                      class="resource-image"
+                      alt="Flexbox Froggy logo, source: https://commons.wikimedia.org/wiki/File:Flexbox_Froggy_%E2%80%93_Frog-green-color-assist.svg"
+                      src="./assets/froggy.svg"
+                    />
+                  </a>
+                  <span class="tag-sub">&lt;a&gt;&lt;/img&gt;&lt;/a&gt;</span>
+                </li>
+                <li class="image-container">
+                  <a href="https://brand.khanacademy.org/" target="_blank">
+                    <img
+                      class="resource-image"
+                      alt="Khan Academy logo, source: https://brand.khanacademy.org/"
+                      src="./assets/khanacademy.svg"
+                    />
+                  </a>
+                  <span class="tag-sub">&lt;a&gt;&lt;/img&gt;&lt;/a&gt;</span>
+                </li>
+                <li class="image-container">
+                  <a href="https://www.coursera.org" target="_blank">
+                    <img
+                      class="resource-image"
+                      alt="Coursera logo, source: https://about.coursera.org/brand-guide/"
+                      src="./assets/coursera.svg"
+                    />
+                  </a>
+                  <span class="tag-sub">&lt;a&gt;&lt;/img&gt;&lt;/a&gt;</span>
+                </li>
+              </ul>
+
+              <span class="tag">&lt;/ul&gt;</span>
+            </div>
+          </section>
+
+          <span class="tag">&lt;/section&gt;</span>
+        </div>
+
+        <span class="tag">&lt;/main&gt;</span>
+      </div>
+
+      <!-- foot -->
+      <div class="footer-wrapper">
+        <span class="tag">&lt;footer&gt;</span>
+
+        <footer>
+          Made with love by <em class="highlight">Michał Ołubiec</em>
+        </footer>
+
+        <span class="tag">&lt;/footer&gt;</span>
+      </div>
+    </div>
+
+    <script>
+      const height = document.body.scrollHeight / 30.5;
+
+      const code = document.querySelector('.content');
+      const gutter = document.querySelector('.gutter');
+
+      for (let i = 1; i <= height; i++) {
+        const div = document.createElement('span');
+
+        div.classList.add('gutter-number');
+        div.textContent = i;
+
+        gutter.appendChild(div);
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,247 @@
+* {
+  margin: 0;
+  padding: 0;
+}
+
+a {
+  text-decoration: none;
+  color: #cccccc;
+}
+
+ol,
+ul {
+  list-style-type: none;
+}
+
+body,
+html {
+  width: 100%;
+  height: 100%;
+  background-color: #1f1f1f;
+  display: flex;
+  font-family: 'Jetbrains Mono';
+  font-weight: 400;
+  font-size: 1.2rem;
+  color: #cccccc;
+}
+
+.gutter {
+  display: flex;
+  flex-direction: column;
+  padding-left: 2rem;
+}
+
+h1 {
+  font-size: 2.4rem;
+}
+
+h2 {
+  font-size: 1.2rem;
+}
+
+.gutter-number {
+  color: #6b7682;
+}
+
+.content {
+  width: 100%;
+  padding-left: 1rem;
+  padding-right: 2rem;
+}
+
+.tag,
+.tag-sub {
+  color: #569cd6;
+}
+
+.tag-sub {
+  font-size: 1.2rem;
+}
+
+.tag-wrapper > :not(:first-child, :last-child) {
+  padding-left: 2rem;
+  border-left: 0.1rem solid #404040;
+}
+
+.highlight {
+  color: #ce9178;
+}
+
+.yellow-highlight {
+  color: #d7ba7d;
+}
+
+.blue-highlight {
+  color: #88deff;
+}
+
+.nav-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  margin-bottom: 1.6rem;
+}
+
+.nav-items {
+  display: flex;
+  justify-content: center;
+  gap: 20%;
+}
+
+.resource-images {
+  display: flex;
+  flex-wrap: wrap;
+  width: 80%;
+  gap: 5rem;
+  row-gap: 2.5rem;
+}
+
+.resource-image {
+  object-fit: contain;
+  height: 3rem;
+  width: 9rem;
+  padding: 0.3rem;
+  border: 0.2rem solid #282828;
+  border-radius: 1rem;
+  transition: transform 0.2s ease;
+}
+
+.image-container {
+  display: flex;
+  flex-direction: column;
+}
+
+.resource-image:hover {
+  transform: scale(1.1);
+}
+
+.footer-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  margin-top: 1.6rem;
+}
+
+.gallery-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  width: 100%;
+}
+
+.gallery-item {
+  width: 18.6rem;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border: 0.2rem solid #282828;
+  border-radius: 1rem;
+  transition: transform 0.2s ease;
+}
+
+.grid-figure {
+  display: flex;
+  flex-direction: column;
+}
+
+.gallery-item:hover {
+  transform: scale(1.1);
+}
+
+.iframe-video {
+  width: 30%;
+  aspect-ratio: 16 / 9;
+}
+
+.main-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.main-label {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.main-input,
+.select-input {
+  background: none;
+  border: none;
+  color: #cccccc;
+  font-size: 1.2rem;
+  font-family: 'Jetbrains Mono';
+}
+
+.main-input::placeholder {
+  opacity: 0.4;
+}
+
+.submit-button {
+  display: block;
+  width: fit-content;
+  background: none;
+  border: none;
+  color: #cccccc;
+  font-size: 1.2rem;
+  transition: transform 0.2s ease;
+}
+
+.submit-button:hover {
+  transform: scale(1.1);
+}
+
+.submit-button:hover {
+  cursor: pointer;
+}
+
+.main-input:focus {
+  outline: none;
+  border-bottom: 0.15rem solid #d7ba7d;
+}
+
+.cursor-container {
+  position: relative;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.cursor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  animation: blink 1.2s step-end 0s infinite;
+  color: #d7ba7d;
+}
+
+.hidden {
+  visibility: hidden;
+}
+
+.toast {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  padding: 0.5rem;
+  background-color: #404040;
+  color: #afcfa4;
+  border-radius: 0.5rem;
+
+  opacity: 0;
+  display: none;
+  transition: opacity 0.5s, display 0.5s allow-discrete;
+}
+
+.toast-shown {
+  display: block;
+  opacity: 1;
+}
+
+@starting-style {
+  .toast-shown {
+    opacity: 0;
+  }
+}
